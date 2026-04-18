@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>STEM BRIDGE - Сообщество</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-white p-4 shadow-md flex justify-between items-center px-10">
+        <h1 class="text-blue-700 font-bold text-2xl text-center">STEM BRIDGE COMMUNITY</h1>
+    </nav>
+
+    <main class="max-w-2xl mx-auto mt-10">
+        <div class="bg-white p-6 rounded-2xl shadow-sm mb-6">
+            <h3 class="font-bold mb-4">Поделись своими успехами!</h3>
+            <textarea class="w-full border p-3 rounded-xl focus:outline-blue-500" placeholder="Что нового в твоем проекте?" rows="3"></textarea>
+            <div class="mt-3 flex justify-between items-center">
+                <input type="file" class="text-sm text-gray-500">
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold">Опубликовать</button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm mb-6 overflow-hidden">
+            <div class="p-4 flex items-center">
+                <div class="w-10 h-10 bg-blue-100 rounded-full mr-3"></div>
+                <div>
+                    <p class="font-bold">Алихан Ибрагимов</p>
+                    <p class="text-xs text-gray-400">10 минут назад</p>
+                </div>
+            </div>
+            <div class="px-4 pb-2">
+                <p>Собрал первый датчик качества воздуха на ESP32! Работает стабильно.</p>
+            </div>
+            <div class="bg-gray-200 h-64 flex items-center justify-center">
+                <span class="text-gray-400">Фото проекта</span>
+            </div>
+            <div class="p-4 border-t flex space-x-4">
+                <button class="text-gray-500 hover:text-blue-600">❤️ Лайк</button>
+                <button class="text-gray-500 hover:text-blue-600">💬 Комментировать</button>
+            </div>
+        </div>
+        <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    <h2>Сообщество STEM BRIDGE</h2>
+
+    <form method="POST" enctype="multipart/form-data" style="margin-bottom: 30px; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        {% csrf_token %}
+        <textarea name="text" placeholder="Что нового?" style="width: 100%; border: 1px solid #ccc; border-radius: 5px; padding: 10px;"></textarea>
+        <br><br>
+        <input type="file" name="image">
+        <button type="submit" style="background: #1d4ed8; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; float: right;">Опубликовать</button>
+        <div style="clear: both;"></div>
+    </form>
+
+    {% for post in posts %}
+    <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #eee;">
+        <p><b>{{ post.author.username }}</b> <small style="color: gray;">{{ post.created_at }}</small></p>
+        <p>{{ post.text }}</p>
+        {% if post.image %}
+            <img src="{{ post.image.url }}" style="width: 100%; border-radius: 10px;">
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+    </main>
+</body>
+</html>

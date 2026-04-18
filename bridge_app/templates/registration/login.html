@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-900 px-4">
+    <div class="max-w-md w-full bg-white/10 backdrop-blur-xl p-10 rounded-[40px] shadow-2xl border border-white/20">
+        <h2 class="text-3xl font-black text-white text-center mb-8">STEM BRIDGE</h2>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            <div>
+                <input type="text" name="username" placeholder="Логин"
+                       class="w-full px-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all">
+            </div>
+            <div>
+                <input type="password" name="password" placeholder="Пароль"
+                       class="w-full px-6 py-4 bg-white/10 border border-white/20 rounded-2xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all">
+            </div>
+            <button type="submit"
+                    class="w-full py-4 bg-white text-blue-900 font-black rounded-2xl hover:bg-blue-50 transform hover:scale-[1.02] transition-all shadow-lg">
+                Войти в кабинет
+            </button>
+        </form>
+
+        <p class="text-center text-blue-200 mt-6 text-sm">
+            Нет аккаунта? <a href="#" class="text-white font-bold underline">Создать профиль</a>
+        </p>
+    </div>
+</div>
+</head>
+<body>
+
+</body>
+</html>
